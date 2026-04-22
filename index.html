@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JD Libao — Product Builder · Founder · MNL PH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #2e3a30;
+    --black: #1a1f1b;
+    --cream: #f0ece0;
+    --warm: #e2ddd0;
+    --accent: #3aada8;
+    --muted: #7a8c7d;
+    --light-rule: #cdc8b8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--light-rule);
+  }
+  .nav-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+    /* tint the black logo to match --ink */
+    filter: invert(20%) sepia(15%) saturate(400%) hue-rotate(90deg) brightness(60%);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cv {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent);
+    padding: 0.4rem 1rem;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cv:hover { background: var(--accent); color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--black);
+  }
+  .hero-headline em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #2e8f8a; transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--light-rule);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--warm);
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #e2ddd0 0%, #d0cabb 100%);
+  }
+  .hero-image-label {
+    position: absolute; bottom: 2rem; left: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-decorative {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(58,173,168,0.12), rgba(58,173,168,0.3));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-logo {
+    width: 160px;
+    height: auto;
+    filter: invert(20%) sepia(15%) saturate(400%) hue-rotate(90deg) brightness(60%);
+    opacity: 0.55;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5rem; }
+  .section-rule { width: 40px; height: 2px; background: var(--accent); margin-bottom: 1rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2; margin-bottom: 3rem; color: var(--black);
+  }
+
+  /* WORK */
+  #work { background: var(--cream); border-top: 1px solid var(--light-rule); }
+  .case-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px; background: var(--light-rule);
+  }
+  .case-card {
+    background: var(--cream); padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    text-decoration: none; color: var(--ink);
+    transition: background 0.2s; position: relative;
+  }
+  .case-card:hover { background: var(--warm); }
+  .case-tag { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .case-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--black);
+  }
+  .case-summary { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .case-outcome {
+    font-size: 0.8rem; color: var(--ink); font-weight: 500; letter-spacing: 0.03em;
+    border-left: 2px solid var(--accent); padding-left: 0.75rem;
+  }
+  .case-arrow {
+    position: absolute; bottom: 2.5rem; right: 2.5rem;
+    font-size: 1.2rem; color: var(--muted); transition: color 0.2s, transform 0.2s;
+  }
+  .case-card:hover .case-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+  /* AI SECTION */
+  #ai { background: #1a1f1b; color: var(--cream); }
+  #ai .section-title { color: var(--cream); }
+  #ai .section-label { color: var(--accent); }
+  #ai .section-rule { background: var(--accent); }
+
+  .ai-intro {
+    font-size: 1rem; color: #b8c4ba; line-height: 1.9;
+    max-width: 680px; margin-bottom: 3rem;
+  }
+  .ai-intro strong { color: var(--cream); font-weight: 500; }
+
+  .ai-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: rgba(255,255,255,0.06);
+    margin-bottom: 3rem;
+  }
+  .ai-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem;
+    border-top: 2px solid var(--accent);
+  }
+  .ai-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .ai-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.75rem;
+  }
+  .ai-card-body { font-size: 0.875rem; color: #8ca08e; line-height: 1.8; }
+
+  .ai-stack-label {
+    font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem; font-weight: 500;
+  }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ai-tag {
+    font-size: 0.78rem; color: #b8c4ba;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.35rem 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ABOUT */
+  #about { background: var(--warm); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-body { font-size: 1rem; line-height: 1.9; color: var(--ink); }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-body strong { color: var(--black); font-weight: 500; }
+  .principles-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .principles-list li { display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; color: var(--ink); }
+  .principle-num {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--accent); opacity: 0.7; line-height: 1; flex-shrink: 0; width: 2rem;
+  }
+  .principle-text { line-height: 1.6; padding-top: 0.2rem; }
+
+  /* SKILLS */
+  #skills { background: var(--cream); border-top: 1px solid var(--light-rule); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--light-rule); }
+  .skill-block { background: var(--cream); padding: 2rem; }
+  .skill-category { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; font-weight: 500; }
+  .skill-items { font-size: 0.875rem; color: var(--muted); line-height: 1.9; }
+
+  /* CONNECT */
+  #connect { background: var(--accent); color: #fff; text-align: center; padding: 6rem 3rem; }
+  #connect .section-rule { background: rgba(255,255,255,0.5); margin: 0 auto 1rem; }
+  #connect .section-label { color: rgba(255,255,255,0.75); }
+  #connect .section-title { color: #fff; margin-bottom: 1rem; }
+  .connect-sub { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .connect-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .connect-link {
+    color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: 1px solid rgba(255,255,255,0.5);
+    padding: 0.75rem 1.75rem; transition: background 0.2s, border-color 0.2s;
+  }
+  .connect-link:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: #1a1f1b; color: var(--muted);
+    padding: 2rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; letter-spacing: 0.04em;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--cream); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both 0.1s; }
+  .hero-headline { animation: fadeUp 0.6s ease both 0.25s; }
+  .hero-sub      { animation: fadeUp 0.6s ease both 0.4s; }
+  .hero-cta      { animation: fadeUp 0.6s ease both 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text { padding: 7rem 1.5rem 3rem; }
+    .hero-image { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .case-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .ai-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links .nav-cv { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="JD Libao" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#connect">Contact</a></li>
+    <li><a href="JD_Libao_CV.pdf" class="nav-cv" target="_blank">CV ↓</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Product Builder · Founder · MNL PH</p>
+    <h1 class="hero-headline">
+      Building products that<br>
+      <em>actually matter</em>.
+    </h1>
+    <p class="hero-sub">
+      Product leader with 10+ years across fintech, e-commerce, and AI systems.
+      I partner with founders and CEOs to ship meaningful products — from scrappy
+      startup launches to enterprise-scale platforms. Now deep in generative AI.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See My Work</a>
+      <a href="#ai" class="btn-ghost">AI Experience →</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-decorative">
+      <img src="logo.png" alt="JD Libao" class="hero-logo" />
+    </div>
+    <span class="hero-image-label">Product · AI · Strategy</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-rule"></div>
+  <p class="section-label">Case Studies</p>
+  <h2 class="section-title">Selected Work</h2>
+  <div class="case-grid">
+    <a href="https://www.jdlibao.com/Ecommerce" class="case-card">
+      <span class="case-tag">E-Commerce · Conglomerate · JG Summit</span>
+      <h3 class="case-title">Launching &amp; Scaling an E-Commerce Business</h3>
+      <p class="case-summary">Led product and digital transformation for JG Summit's e-commerce platforms across multiple business units, working closely with C-level stakeholders.</p>
+      <p class="case-outcome">📦 ₱1B+ in sales generated during launch period</p>
+      <span class="case-arrow">↗</span>
+    </a>
+    <a href="https://www.jdlibao.com/online-tax-solution" class="case-card">
+      <span class="case-tag">Fintech · Taxumo</span>
+      <h3 class="case-title">Scaling a Fintech Tax Platform with AI</h3>
+      <p class="case-summary">Head of Product at Taxumo — leading product strategy across core platform, AI automation, digital invoicing, tax compliance, and a service marketplace.</p>
+      <p class="case-outcome">💸 Built AI copilot for BIR regulatory intelligence</p>
+      <span class="case-arrow">↗</span>
+    </a>
+    <a href="https://www.jdlibao.com/product-management-training-and-consulting" class="case-card">
+      <span class="case-tag">Education · Consulting</span>
+      <h3 class="case-title">PM Training for Students &amp; Young Professionals</h3>
+      <p class="case-summary">Designed and delivered product management curricula bridging academia and real-world tech roles, training the next generation of Filipino PMs.</p>
+      <p class="case-outcome">🎓 Trained the next generation of Filipino PMs</p>
+      <span class="case-arrow">↗</span>
+    </a>
+    <a href="https://www.jdlibao.com/other-tech-projects" class="case-card">
+      <span class="case-tag">Multi-industry · Community · AI</span>
+      <h3 class="case-title">Head of Product — OPUS AI Community Platform</h3>
+      <p class="case-summary">Led product for a London-based community platform, designing RAG-based AI agents for personalized member recommendations using Claude and ChatGPT.</p>
+      <p class="case-outcome">🌐 Built AI matching engine with AWS OpenSearch vector search</p>
+      <span class="case-arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai">
+  <div class="section-rule"></div>
+  <p class="section-label">Generative AI</p>
+  <h2 class="section-title">AI &amp; the systems<br>I've been building.</h2>
+
+  <p class="ai-intro">
+    Over the past few years I've moved from traditional PM work into designing and shipping
+    <strong>production AI systems</strong> — RAG pipelines, LLM workflows, AI copilots, and
+    automation at scale. Not just prompting, but architecting end-to-end systems that
+    integrate retrieval, reasoning, and real user interfaces.
+  </p>
+
+  <div class="ai-grid">
+    <div class="ai-card">
+      <div class="ai-card-icon">🔍</div>
+      <h3 class="ai-card-title">RAG Architecture &amp; Vector Search</h3>
+      <p class="ai-card-body">Designed RAG-based AI agents integrating member profiles, engagement signals, and contextual platform data. Built retrieval pipelines using AWS OpenSearch vector search for efficient contextual data retrieval.</p>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-icon">🤖</div>
+      <h3 class="ai-card-title">LLM Workflows &amp; AI Copilots</h3>
+      <p class="ai-card-body">Built LLM-powered workflows combining data retrieval, prompt systems, and conversational interfaces. Designed AI copilots for regulatory intelligence — enabling teams to interpret BIR rulings and compliance implications.</p>
+    </div>
+    <div class="ai-card">
+      <div class="ai-card-icon">⚙️</div>
+      <h3 class="ai-card-title">AI Automation &amp; Document Processing</h3>
+      <p class="ai-card-body">Built AI-assisted document processing pipelines using Make, enabling automated scanning and structured output generation. Designed experimentation roadmaps for ML models including Random Forest and propensity modeling.</p>
+    </div>
+  </div>
+
+  <div>
+    <p class="ai-stack-label">Tools &amp; Stack</p>
+    <div class="ai-tags">
+      <span class="ai-tag">Claude API</span>
+      <span class="ai-tag">ChatGPT / OpenAI</span>
+      <span class="ai-tag">RAG Architecture</span>
+      <span class="ai-tag">AWS OpenSearch</span>
+      <span class="ai-tag">Vector Search</span>
+      <span class="ai-tag">LLM Workflows</span>
+      <span class="ai-tag">Make (Automation)</span>
+      <span class="ai-tag">Lovable (AI Prototyping)</span>
+      <span class="ai-tag">Prompt Engineering</span>
+      <span class="ai-tag">Evaluation Frameworks</span>
+      <span class="ai-tag">ML Systems</span>
+      <span class="ai-tag">AI Copilots</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-rule"></div>
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">The human behind<br>the product work.</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>Started as a <strong>software engineer</strong>, transitioned into design and product roles, then led consulting and digital transformation initiatives across multiple industries — before moving into product leadership and now <strong>generative AI systems</strong>.</p>
+      <p>I work with startup founders, business managers, and CEOs to build products that solve real problems. For <strong>startups</strong>, it's risk-taking and fast learning. For <strong>growth-stage</strong>, it's compounding on strengths and finding new channels. For <strong>scale</strong>, it's optimizing and cutting waste.</p>
+      <p>Beyond product: PMs sit at the intersection of engineering, business, design, and customers. I think we have a responsibility to use that to create a <strong>positive, safe, and inspiring work environment</strong> — especially during difficult stretches.</p>
+      <p style="color: var(--muted); font-size: 0.875rem; margin-top: 1.2rem;">Dog lover 🐶 · Design &amp; art enthusiast · Trying to leave the world slightly better than I found it.</p>
+    </div>
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--black); margin-bottom: 1.5rem;">Work Principles</h3>
+      <ul class="principles-list">
+        <li><span class="principle-num">01</span><span class="principle-text">Be a constant source of positivity and fun.</span></li>
+        <li><span class="principle-num">02</span><span class="principle-text">Uphold professionalism and mutual respect.</span></li>
+        <li><span class="principle-num">03</span><span class="principle-text">Advocate for mental health and psychological safety.</span></li>
+        <li><span class="principle-num">04</span><span class="principle-text">Balance data with intuition — neither alone is enough.</span></li>
+        <li><span class="principle-num">05</span><span class="principle-text">Approach every problem with a genuinely open mind.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-rule"></div>
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Skills &amp; Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <p class="skill-category">Generative AI</p>
+      <p class="skill-items">RAG Architecture · LLM Workflows · AI Copilots · Vector Search · Evaluation Frameworks · AI Prototyping</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Product</p>
+      <p class="skill-items">Product Strategy · Roadmapping · PRD Writing · P&amp;L Ownership · Conversion Funnel Optimization</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Strategy</p>
+      <p class="skill-items">Stakeholder Management · Digital Transformation · OKR Creation · Data-driven Development</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Design &amp; Research</p>
+      <p class="skill-items">User Research · A/B Testing · Qualitative &amp; Quantitative Analysis · Customer Interviews</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Tools</p>
+      <p class="skill-items">Figma · Jira · Miro · Google Analytics · Optimizely · Make · Lovable · Claude API · OpenAI</p>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Industries</p>
+      <p class="skill-items">Fintech · E-Commerce · AI/ML · IoT · TelCo · EdTech · Property Mgmt · Stock Trading</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="section-rule"></div>
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Let's build something<br>worth building.</h2>
+  <p class="connect-sub">Open to interesting product and AI opportunities, consulting engagements, and conversations with people solving meaningful problems.</p>
+  <div class="connect-links">
+    <a href="https://www.linkedin.com/in/jdlibao" class="connect-link" target="_blank">LinkedIn</a>
+    <a href="https://www.medium.com/@jdlibao" class="connect-link" target="_blank">Medium</a>
+    <a href="https://www.productcamp.site" class="connect-link" target="_blank">ProductCamp</a>
+    <a href="mailto:johndelflibao@gmail.com" class="connect-link">Email Me</a>
+    <a href="JD_Libao_CV.pdf" class="connect-link" target="_blank">Download CV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo.png" alt="JD Libao" style="height:24px; filter: invert(60%) sepia(10%) saturate(300%) hue-rotate(90deg) brightness(80%); opacity:0.5;" />
+  <span>Manila, Philippines · <a href="mailto:johndelflibao@gmail.com">johndelflibao@gmail.com</a></span>
+</footer>
+
+</body>
+</html>
